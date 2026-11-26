@@ -1,0 +1,5 @@
+﻿login;nom;poste;role_a;role_b;risque
+atraore002;Amenan Traoré;Développeur;DEVELOPPEUR;ADMIN_BDD;Un développeur peut modifier directement les données de production
+skone018;Serge Koné;Opérateur virements;SAISIE_VIREMENT;VALIDATION_VIREMENT;Une même personne peut initier et valider un virement (fraude interne)
+aaka021;Aya Aka;Opérateur virements;SAISIE_VIREMENT;VALIDATION_VIREMENT;Une même personne peut initier et valider un virement (fraude interne)
+fkone022;Fatou Koné;Opérateur virements;SAISIE_VIREMENT;VALIDATION_VIREMENT;Une même personne peut initier et valider un virement (fraude interne)

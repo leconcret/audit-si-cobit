@@ -1,0 +1,139 @@
+<!doctype html><html lang=fr><head><meta charset=utf-8>
+<title>Rapport d'audit SI – BFL</title><style>
+body{font-family:Inter,Segoe UI,Arial,sans-serif;color:#1d2433;max-width:1000px;margin:auto;padding:24px;background:#fff}
+h1{color:#0b1736;font-size:24px;border-bottom:3px solid #4fa3e0;padding-bottom:8px}
+h2{color:#0b1736;margin-top:32px} h3{color:#0b1736;font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:13px} th{background:#0b1736;color:#fff;text-align:left;padding:6px}
+td{border-bottom:1px solid #e3e8ef;padding:5px 6px} td.n{text-align:right}
+.badge{color:#fff;border-radius:10px;padding:2px 9px;font-size:12px;font-weight:600}
+.constat{border-left:5px solid;padding:4px 16px;margin:18px 0;background:#f7f9fc}
+.ref{font-size:12px;color:#4a5568} .petit{font-size:12px;color:#4a5568}
+.detail{font-size:11px;margin-top:8px} .detail th{background:#2a7cc7}
+.avert{background:#fff7e0;border:1px solid #f2c94c;padding:8px 12px;font-size:13px}
+</style></head><body>
+<h1>Rapport d'audit des systèmes d'information<br><small>Banque Fictive de la Lagune (BFL)</small></h1>
+<p class=avert>Mission pédagogique réalisée sur des <b>données entièrement synthétiques</b>. La BFL n'existe pas.
+Période auditée : 18 mai – 15 novembre 2026. Approche par les risques, tests sur 100 % des populations.</p>
+<h2>1. Synthèse</h2>
+<p>11 contrôles testés. Constats : <b>3 critique</b>, <b>7 élevé</b>, <b>1 faible</b>.</p>
+<table><tr><th>Test</th><th>Contrôle testé</th><th>Population</th><th>Exceptions</th><th>Taux</th><th>Criticité</th></tr>
+<tr><td>T01</td><td>Comptes informatiques d&#x27;employés sortis restés actifs</td><td class=n>18</td><td class=n>5</td><td class=n>27,8 %</td><td><span class=badge style='background:#b3261e'>Critique</span></td></tr><tr><td>T02</td><td>Comptes à privilèges sans authentification forte (MFA)</td><td class=n>15</td><td class=n>3</td><td class=n>20,0 %</td><td><span class=badge style='background:#b3261e'>Critique</span></td></tr><tr><td>T10</td><td>Virements importants (≥ 50 M FCFA) exécutés hors heures ouvrées</td><td class=n>8</td><td class=n>6</td><td class=n>75,0 %</td><td><span class=badge style='background:#b3261e'>Critique</span></td></tr><tr><td>T03</td><td>Comptes dormants (plus de 90 jours sans connexion) toujours actifs</td><td class=n>194</td><td class=n>12</td><td class=n>6,2 %</td><td><span class=badge style='background:#e8710a'>Élevé</span></td></tr><tr><td>T05</td><td>Changements mis en production sans approbation indépendante</td><td class=n>84</td><td class=n>8</td><td class=n>9,5 %</td><td><span class=badge style='background:#e8710a'>Élevé</span></td></tr><tr><td>T06</td><td>Changements standards mis en production sans test préalable</td><td class=n>77</td><td class=n>6</td><td class=n>7,8 %</td><td><span class=badge style='background:#e8710a'>Élevé</span></td></tr><tr><td>T07</td><td>Incidents résolus au-delà du délai contractuel (SLA)</td><td class=n>160</td><td class=n>16</td><td class=n>10,0 %</td><td><span class=badge style='background:#e8710a'>Élevé</span></td></tr><tr><td>T04</td><td>Cumul de rôles incompatibles (séparation des tâches)</td><td class=n>97</td><td class=n>4</td><td class=n>4,1 %</td><td><span class=badge style='background:#e8710a'>Élevé</span></td></tr><tr><td>T08</td><td>Sauvegardes en échec et tests de restauration mensuels manquants</td><td class=n>546</td><td class=n>13</td><td class=n>2,4 %</td><td><span class=badge style='background:#e8710a'>Élevé</span></td></tr><tr><td>T09</td><td>Virements validés par la personne qui les a saisis (absence de double contrôle)</td><td class=n>2400</td><td class=n>7</td><td class=n>0,3 %</td><td><span class=badge style='background:#e8710a'>Élevé</span></td></tr><tr><td>T11</td><td>Comptes génériques ou partagés entre plusieurs employés</td><td class=n>102</td><td class=n>0</td><td class=n>0,0 %</td><td><span class=badge style='background:#4caf50'>Faible</span></td></tr></table>
+<h2>2. Cartographie des risques résiduels</h2>
+<img src="cartographie_risques.png" style="max-width:640px;width:100%">
+<h2>3. Constats et recommandations (par ordre de criticité)</h2>
+
+<section class=constat style="border-left-color:#b3261e">
+ <h3>T01 – Comptes informatiques d&#x27;employés sortis restés actifs <span class=badge style="background:#b3261e">Critique</span></h3>
+ <p class=ref>COBIT 2019 : DSS05.04 Gérer l&#x27;identité et l&#x27;accès logique<br>ISO/IEC 27001:2022 : A.5.18 Droits d&#x27;accès ; A.6.5 Responsabilités après la fin de l&#x27;emploi<br>ITIL 4 : Gestion des accès</p>
+ <p><b>Critère.</b> tout compte d&#x27;un employé sorti doit être désactivé au plus tard le jour du départ.</p>
+ <p><b>Constat.</b> 5 exception(s) sur une population de 18 (27,8 %).</p>
+ <p><b>Risque.</b> Un ancien employé conserve un accès au SI et peut consulter ou modifier des données bancaires</p>
+ <p><b>Recommandation.</b> Automatiser la désactivation des comptes à partir du fichier des départs RH (au plus tard J0) et désactiver immédiatement les comptes identifiés ; analyser la connexion postérieure au départ</p>
+ <p><b>Responsable :</b> DRH / DSI · <b>Indicateur :</b> Nombre de comptes actifs d&#x27;employés sortis (cible : 0)</p>
+ <table class=detail><tr><th>matricule</th><th>nom</th><th>direction</th><th>date_sortie</th><th>login</th><th>application</th><th>role</th><th>derniere_connexion</th><th>alerte</th></tr><tr><td>BFL0085</td><td>Nadège Traoré</td><td>Agences</td><td>2026-10-03</td><td>ntraore085</td><td>MESSAGERIE</td><td>UTILISATEUR</td><td>2026-10-15</td><td>CONNEXION APRÈS DÉPART</td></tr><tr><td>BFL0101</td><td>Koffi Bamba</td><td>RH</td><td>2026-06-01</td><td>kbamba101</td><td>MESSAGERIE</td><td>UTILISATEUR</td><td>2026-06-01</td><td></td></tr><tr><td>BFL0092</td><td>Carine Coulibaly</td><td>Conformité</td><td>2026-06-02</td><td>ccoulibaly092</td><td>CORE_BANKING</td><td>CONSULTATION_CLIENT</td><td>2026-06-02</td><td></td></tr><tr><td>BFL0092</td><td>Carine Coulibaly</td><td>Conformité</td><td>2026-06-02</td><td>ccoulibaly092</td><td>MESSAGERIE</td><td>UTILISATEUR</td><td>2026-06-02</td><td></td></tr><tr><td>BFL0094</td><td>Didier Traoré</td><td>Conformité</td><td>2026-07-12</td><td>dtraore094</td><td>MESSAGERIE</td><td>UTILISATEUR</td><td>2026-07-12</td><td></td></tr></table>
+</section>
+<section class=constat style="border-left-color:#b3261e">
+ <h3>T02 – Comptes à privilèges sans authentification forte (MFA) <span class=badge style="background:#b3261e">Critique</span></h3>
+ <p class=ref>COBIT 2019 : DSS05.04 Gérer l&#x27;identité et l&#x27;accès logique<br>ISO/IEC 27001:2022 : A.8.2 Droits d&#x27;accès privilégiés ; A.8.5 Authentification sécurisée<br>ITIL 4 : Gestion de la sécurité de l&#x27;information</p>
+ <p><b>Critère.</b> tout compte administrateur actif doit être protégé par une authentification multifacteur.</p>
+ <p><b>Constat.</b> 3 exception(s) sur une population de 15 (20,0 %).</p>
+ <p><b>Risque.</b> Prise de contrôle d&#x27;un compte administrateur par vol de mot de passe</p>
+ <p><b>Recommandation.</b> Imposer la MFA sur 100 % des comptes à privilèges et bloquer techniquement la connexion sans MFA</p>
+ <p><b>Responsable :</b> RSSI · <b>Indicateur :</b> % de comptes privilégiés sous MFA (cible : 100 %)</p>
+ <table class=detail><tr><th>login</th><th>nom</th><th>poste</th><th>application</th><th>role</th><th>derniere_connexion</th></tr><tr><td>ktoure001</td><td>Koffi Touré</td><td>Administrateur système</td><td>RESEAU</td><td>ADMIN_SYSTEME</td><td>2026-11-13</td></tr><tr><td>ktoure008</td><td>Konan Touré</td><td>Responsable réseau</td><td>RESEAU</td><td>ADMIN_RESEAU</td><td>2026-11-12</td></tr><tr><td>ntraore009</td><td>Nadège Traoré</td><td>Responsable réseau</td><td>RESEAU</td><td>ADMIN_RESEAU</td><td>2026-11-06</td></tr></table>
+</section>
+<section class=constat style="border-left-color:#b3261e">
+ <h3>T10 – Virements importants (≥ 50 M FCFA) exécutés hors heures ouvrées <span class=badge style="background:#b3261e">Critique</span></h3>
+ <p class=ref>COBIT 2019 : DSS06.02 Contrôler le traitement des informations ; MEA02.01 Surveiller le contrôle interne<br>ISO/IEC 27001:2022 : A.8.16 Activités de surveillance<br>ITIL 4 : Gestion des évènements</p>
+ <p><b>Critère.</b> les opérations de montant élevé hors 7 h–19 h ou le week-end doivent être justifiées.</p>
+ <p><b>Constat.</b> 6 exception(s) sur une population de 8 (75,0 %).</p>
+ <p><b>Risque.</b> Opération frauduleuse réalisée en dehors de toute supervision</p>
+ <p><b>Recommandation.</b> Mettre en place une alerte en temps réel sur les virements importants hors heures ouvrées et une justification systématique</p>
+ <p><b>Responsable :</b> Direction des opérations / Conformité · <b>Indicateur :</b> Nombre de virements ≥ 50 M FCFA hors heures non justifiés (cible : 0)</p>
+ <table class=detail><tr><th>ref</th><th>compte_client</th><th>montant_fcfa</th><th>date_heure</th><th>moment</th><th>saisi_par</th><th>valide_par</th></tr><tr><td>VIR-01592</td><td>CI5477291329</td><td>249000000</td><td>2026-06-27 15:31</td><td>samedi</td><td>skone018</td><td>akouame076</td></tr><tr><td>VIR-01666</td><td>CI1998799778</td><td>244000000</td><td>2026-09-17 02:31</td><td>nuit</td><td>aaka021</td><td>kkouame059</td></tr><tr><td>VIR-02245</td><td>CI6536624391</td><td>198000000</td><td>2026-06-23 04:37</td><td>nuit</td><td>abamba023</td><td>kkouame059</td></tr><tr><td>VIR-01038</td><td>CI8100028659</td><td>194000000</td><td>2026-05-18 02:33</td><td>nuit</td><td>skone018</td><td>kaka026</td></tr><tr><td>VIR-00760</td><td>CI1129646731</td><td>142000000</td><td>2026-11-12 02:10</td><td>nuit</td><td>abamba023</td><td>massi030</td></tr></table><p class=petit>… et 1 autre(s) – voir rapport/exceptions/T10.csv</p>
+</section>
+<section class=constat style="border-left-color:#e8710a">
+ <h3>T03 – Comptes dormants (plus de 90 jours sans connexion) toujours actifs <span class=badge style="background:#e8710a">Élevé</span></h3>
+ <p class=ref>COBIT 2019 : DSS05.04 Gérer l&#x27;identité et l&#x27;accès logique<br>ISO/IEC 27001:2022 : A.5.18 Droits d&#x27;accès (revue périodique)<br>ITIL 4 : Gestion des accès</p>
+ <p><b>Critère.</b> un compte inutilisé depuis plus de 90 jours doit être désactivé ou justifié.</p>
+ <p><b>Constat.</b> 12 exception(s) sur une population de 194 (6,2 %).</p>
+ <p><b>Risque.</b> Comptes inutilisés exploitables par un attaquant sans que personne ne le remarque</p>
+ <p><b>Recommandation.</b> Mettre en place une revue trimestrielle des accès et une désactivation automatique au-delà de 90 jours d&#x27;inactivité</p>
+ <p><b>Responsable :</b> DSI · <b>Indicateur :</b> Nombre de comptes dormants &gt; 90 j (cible : 0)</p>
+ <table class=detail><tr><th>login</th><th>nom</th><th>direction</th><th>application</th><th>role</th><th>derniere_connexion</th><th>jours_inactivite</th></tr><tr><td>hbrou068</td><td>Hervé Brou</td><td>Agences</td><td>CORE_BANKING</td><td>CAISSE</td><td>2025-11-04</td><td>376</td></tr><tr><td>aaka048</td><td>Adjoua Aka</td><td>Agences</td><td>CORE_BANKING</td><td>VALIDATION_VIREMENT</td><td>2025-11-20</td><td>360</td></tr><tr><td>kkouame059</td><td>Koffi Kouamé</td><td>Agences</td><td>MESSAGERIE</td><td>UTILISATEUR</td><td>2025-11-30</td><td>350</td></tr><tr><td>kkouame075</td><td>Koffi Kouamé</td><td>Agences</td><td>MESSAGERIE</td><td>UTILISATEUR</td><td>2025-12-29</td><td>321</td></tr><tr><td>pouattara016</td><td>Prisca Ouattara</td><td>DSI</td><td>MESSAGERIE</td><td>UTILISATEUR</td><td>2026-01-13</td><td>306</td></tr></table><p class=petit>… et 7 autre(s) – voir rapport/exceptions/T03.csv</p>
+</section>
+<section class=constat style="border-left-color:#e8710a">
+ <h3>T05 – Changements mis en production sans approbation indépendante <span class=badge style="background:#e8710a">Élevé</span></h3>
+ <p class=ref>COBIT 2019 : BAI06.01 Évaluer, prioriser et autoriser les demandes de changement<br>ISO/IEC 27001:2022 : A.8.32 Gestion des changements<br>ITIL 4 : Habilitation des changements (Change Enablement)</p>
+ <p><b>Critère.</b> chaque changement doit être approuvé par une personne différente du demandeur.</p>
+ <p><b>Constat.</b> 8 exception(s) sur une population de 84 (9,5 %).</p>
+ <p><b>Risque.</b> Changement non autorisé ou malveillant introduit en production</p>
+ <p><b>Recommandation.</b> Bloquer techniquement la mise en production sans approbation d&#x27;un tiers ; revue mensuelle des changements par le comité des changements (CAB)</p>
+ <p><b>Responsable :</b> DSI (CAB) · <b>Indicateur :</b> % de changements approuvés par un tiers (cible : 100 %)</p>
+ <table class=detail><tr><th>ref</th><th>application</th><th>description</th><th>date_mise_en_prod</th><th>demandeur</th><th>approbateur</th><th>anomalie</th></tr><tr><td>CHG-2026-023</td><td>MESSAGERIE</td><td>Correction d&#x27;anomalie</td><td>2026-05-20</td><td>BFL0009</td><td>BFL0009</td><td>AUTO-APPROBATION</td></tr><tr><td>CHG-2026-052</td><td>MESSAGERIE</td><td>Correctif de sécurité</td><td>2026-06-19</td><td>BFL0001</td><td>—</td><td>AUCUNE APPROBATION</td></tr><tr><td>CHG-2026-054</td><td>COMPTABILITE</td><td>Ajout de règle pare-feu</td><td>2026-07-13</td><td>BFL0041</td><td>—</td><td>AUCUNE APPROBATION</td></tr><tr><td>CHG-2026-015</td><td>MESSAGERIE</td><td>Correction d&#x27;anomalie</td><td>2026-09-19</td><td>BFL0011</td><td>—</td><td>AUCUNE APPROBATION</td></tr><tr><td>CHG-2026-082</td><td>RESEAU</td><td>Modification de paramétrage</td><td>2026-10-01</td><td>BFL0014</td><td>—</td><td>AUCUNE APPROBATION</td></tr></table><p class=petit>… et 3 autre(s) – voir rapport/exceptions/T05.csv</p>
+</section>
+<section class=constat style="border-left-color:#e8710a">
+ <h3>T06 – Changements standards mis en production sans test préalable <span class=badge style="background:#e8710a">Élevé</span></h3>
+ <p class=ref>COBIT 2019 : BAI07.05 Effectuer les tests d&#x27;acceptation<br>ISO/IEC 27001:2022 : A.8.29 Tests de sécurité en développement et en recette ; A.8.31 Séparation des environnements<br>ITIL 4 : Habilitation des changements ; Gestion des mises en production</p>
+ <p><b>Critère.</b> hors procédure d&#x27;urgence documentée, aucun changement ne passe en production sans test.</p>
+ <p><b>Constat.</b> 6 exception(s) sur une population de 77 (7,8 %).</p>
+ <p><b>Risque.</b> Interruption de service ou faille introduite par un changement non testé</p>
+ <p><b>Recommandation.</b> Exiger une preuve de test (procès-verbal de recette) avant toute mise en production hors urgence</p>
+ <p><b>Responsable :</b> DSI · <b>Indicateur :</b> % de changements testés (cible : 100 %)</p>
+ <table class=detail><tr><th>ref</th><th>application</th><th>description</th><th>date_mise_en_prod</th><th>demandeur</th></tr><tr><td>CHG-2026-034</td><td>CORE_BANKING</td><td>Modification de paramétrage</td><td>2026-06-06</td><td>BFL0010</td></tr><tr><td>CHG-2026-051</td><td>CORE_BANKING</td><td>Nouveau rapport</td><td>2026-07-17</td><td>BFL0001</td></tr><tr><td>CHG-2026-061</td><td>COMPTABILITE</td><td>Montée de version</td><td>2026-08-31</td><td>BFL0007</td></tr><tr><td>CHG-2026-064</td><td>CORE_BANKING</td><td>Correctif de sécurité</td><td>2026-09-05</td><td>BFL0003</td></tr><tr><td>CHG-2026-015</td><td>MESSAGERIE</td><td>Correction d&#x27;anomalie</td><td>2026-09-19</td><td>BFL0011</td></tr></table><p class=petit>… et 1 autre(s) – voir rapport/exceptions/T06.csv</p>
+</section>
+<section class=constat style="border-left-color:#e8710a">
+ <h3>T07 – Incidents résolus au-delà du délai contractuel (SLA) <span class=badge style="background:#e8710a">Élevé</span></h3>
+ <p class=ref>COBIT 2019 : DSS02.05 Résoudre et rétablir après incident<br>ISO/IEC 27001:2022 : A.5.26 Réponse aux incidents de sécurité de l&#x27;information<br>ITIL 4 : Gestion des incidents ; Gestion des niveaux de service</p>
+ <p><b>Critère.</b> délai de résolution ≤ SLA de la priorité (P1 4 h, P2 8 h, P3 72 h, P4 120 h).</p>
+ <p><b>Constat.</b> 16 exception(s) sur une population de 160 (10,0 %).</p>
+ <p><b>Risque.</b> Indisponibilité prolongée des services bancaires et insatisfaction des clients</p>
+ <p><b>Recommandation.</b> Suivre les SLA en temps réel, mettre en place une escalade automatique et analyser les causes des dépassements (gestion des problèmes)</p>
+ <p><b>Responsable :</b> DSI (support) · <b>Indicateur :</b> % d&#x27;incidents résolus dans le SLA (cible ≥ 95 %)</p>
+ <table class=detail><tr><th>ref</th><th>application</th><th>priorite</th><th>date_ouverture</th><th>date_resolution</th><th>sla_heures</th><th>duree_heures</th></tr><tr><td>INC-2026-0002</td><td>MESSAGERIE</td><td>P2</td><td>2026-06-30 08:00</td><td>2026-07-01 05:24</td><td>8</td><td>21.4</td></tr><tr><td>INC-2026-0024</td><td>RESEAU</td><td>P2</td><td>2026-10-24 09:00</td><td>2026-10-25 03:16</td><td>8</td><td>18.3</td></tr><tr><td>INC-2026-0020</td><td>RESEAU</td><td>P2</td><td>2026-11-05 13:00</td><td>2026-11-06 06:04</td><td>8</td><td>17.1</td></tr><tr><td>INC-2026-0158</td><td>RH</td><td>P3</td><td>2026-10-19 16:00</td><td>2026-10-30 02:01</td><td>72</td><td>250.0</td></tr><tr><td>INC-2026-0093</td><td>COMPTABILITE</td><td>P3</td><td>2026-08-28 15:00</td><td>2026-09-07 07:19</td><td>72</td><td>232.3</td></tr></table><p class=petit>… et 11 autre(s) – voir rapport/exceptions/T07.csv</p>
+</section>
+<section class=constat style="border-left-color:#e8710a">
+ <h3>T04 – Cumul de rôles incompatibles (séparation des tâches) <span class=badge style="background:#e8710a">Élevé</span></h3>
+ <p class=ref>COBIT 2019 : DSS06.03 Gérer les rôles, les responsabilités, les droits d&#x27;accès et les niveaux d&#x27;autorité<br>ISO/IEC 27001:2022 : A.5.3 Séparation des tâches<br>ITIL 4 : Gestion des accès</p>
+ <p><b>Critère.</b> aucun utilisateur ne doit détenir simultanément deux rôles déclarés incompatibles.</p>
+ <p><b>Constat.</b> 4 exception(s) sur une population de 97 (4,1 %).</p>
+ <p><b>Risque.</b> Fraude interne rendue possible par le cumul de rôles incompatibles</p>
+ <p><b>Recommandation.</b> Retirer les rôles en conflit, formaliser la matrice de séparation des tâches et la contrôler à chaque attribution de droits</p>
+ <p><b>Responsable :</b> Directions métiers / DSI · <b>Indicateur :</b> Nombre de conflits de séparation des tâches (cible : 0)</p>
+ <table class=detail><tr><th>login</th><th>nom</th><th>poste</th><th>role_a</th><th>role_b</th><th>risque</th></tr><tr><td>atraore002</td><td>Amenan Traoré</td><td>Développeur</td><td>DEVELOPPEUR</td><td>ADMIN_BDD</td><td>Un développeur peut modifier directement les données de production</td></tr><tr><td>skone018</td><td>Serge Koné</td><td>Opérateur virements</td><td>SAISIE_VIREMENT</td><td>VALIDATION_VIREMENT</td><td>Une même personne peut initier et valider un virement (fraude interne)</td></tr><tr><td>aaka021</td><td>Aya Aka</td><td>Opérateur virements</td><td>SAISIE_VIREMENT</td><td>VALIDATION_VIREMENT</td><td>Une même personne peut initier et valider un virement (fraude interne)</td></tr><tr><td>fkone022</td><td>Fatou Koné</td><td>Opérateur virements</td><td>SAISIE_VIREMENT</td><td>VALIDATION_VIREMENT</td><td>Une même personne peut initier et valider un virement (fraude interne)</td></tr></table>
+</section>
+<section class=constat style="border-left-color:#e8710a">
+ <h3>T08 – Sauvegardes en échec et tests de restauration mensuels manquants <span class=badge style="background:#e8710a">Élevé</span></h3>
+ <p class=ref>COBIT 2019 : DSS04.07 Gérer les sauvegardes<br>ISO/IEC 27001:2022 : A.8.13 Sauvegarde des informations<br>ITIL 4 : Gestion de la continuité des services</p>
+ <p><b>Critère.</b> 100 % des sauvegardes réussies (ou relancées) et un test de restauration réussi chaque mois et par système.</p>
+ <p><b>Constat.</b> 13 exception(s) sur une population de 546 (2,4 %).</p>
+ <p><b>Risque.</b> Perte de données ou impossibilité de restaurer le système central après un sinistre</p>
+ <p><b>Recommandation.</b> Relancer et tracer chaque sauvegarde en échec ; rendre obligatoire un test de restauration mensuel documenté par système</p>
+ <p><b>Responsable :</b> DSI (production) · <b>Indicateur :</b> Nombre de mois sans test de restauration (cible : 0)</p>
+ <table class=detail><tr><th>systeme</th><th>periode</th><th>anomalie</th></tr><tr><td>COMPTABILITE</td><td>2026-05-18</td><td>Sauvegarde en échec</td></tr><tr><td>COMPTABILITE</td><td>2026-06-11</td><td>Sauvegarde en échec</td></tr><tr><td>COMPTABILITE</td><td>2026-09-19</td><td>Sauvegarde en échec</td></tr><tr><td>COMPTABILITE</td><td>2026-10-09</td><td>Sauvegarde en échec</td></tr><tr><td>CORE_BANKING</td><td>2026-06-11</td><td>Sauvegarde en échec</td></tr></table><p class=petit>… et 8 autre(s) – voir rapport/exceptions/T08.csv</p>
+</section>
+<section class=constat style="border-left-color:#e8710a">
+ <h3>T09 – Virements validés par la personne qui les a saisis (absence de double contrôle) <span class=badge style="background:#e8710a">Élevé</span></h3>
+ <p class=ref>COBIT 2019 : DSS06.02 Contrôler le traitement des informations<br>ISO/IEC 27001:2022 : A.5.3 Séparation des tâches<br>ITIL 4 : —</p>
+ <p><b>Critère.</b> principe des « quatre yeux » : saisisseur ≠ valideur pour chaque virement.</p>
+ <p><b>Constat.</b> 7 exception(s) sur une population de 2400 (0,3 %).</p>
+ <p><b>Risque.</b> Virement frauduleux exécuté sans double contrôle</p>
+ <p><b>Recommandation.</b> Bloquer dans le système central la validation d&#x27;un virement par son propre saisisseur ; analyser les virements identifiés</p>
+ <p><b>Responsable :</b> Direction des opérations · <b>Indicateur :</b> Nombre de virements saisis et validés par la même personne (cible : 0)</p>
+ <table class=detail><tr><th>ref</th><th>compte_client</th><th>montant_fcfa</th><th>date_heure</th><th>saisi_par</th><th>valide_par</th></tr><tr><td>VIR-01164</td><td>CI3331252563</td><td>4959000</td><td>2026-09-30 08:12</td><td>fkone022</td><td>fkone022</td></tr><tr><td>VIR-00973</td><td>CI3033266894</td><td>2970000</td><td>2026-07-02 12:36</td><td>skone018</td><td>skone018</td></tr><tr><td>VIR-00197</td><td>CI3705237613</td><td>594000</td><td>2026-10-08 08:25</td><td>aaka021</td><td>aaka021</td></tr><tr><td>VIR-00312</td><td>CI7583092079</td><td>575000</td><td>2026-09-25 09:25</td><td>fkone022</td><td>fkone022</td></tr><tr><td>VIR-00338</td><td>CI3287159563</td><td>517000</td><td>2026-07-24 09:03</td><td>skone018</td><td>skone018</td></tr></table><p class=petit>… et 2 autre(s) – voir rapport/exceptions/T09.csv</p>
+</section>
+<section class=constat style="border-left-color:#4caf50">
+ <h3>T11 – Comptes génériques ou partagés entre plusieurs employés <span class=badge style="background:#4caf50">Faible</span></h3>
+ <p class=ref>COBIT 2019 : DSS05.04 Gérer l&#x27;identité et l&#x27;accès logique<br>ISO/IEC 27001:2022 : A.5.16 Gestion des identités<br>ITIL 4 : Gestion des accès</p>
+ <p><b>Critère.</b> chaque identifiant est rattaché à un seul employé, pour garantir la traçabilité des actions.</p>
+ <p><b>Constat.</b> 0 exception(s) sur une population de 102 (0,0 %).</p>
+ <p><b>Risque.</b> Actions impossibles à attribuer à une personne en cas de fraude ou d&#x27;erreur</p>
+ <p><b>Recommandation.</b> Maintenir l&#x27;interdiction des comptes partagés et la contrôler à chaque revue des accès</p>
+ <p><b>Responsable :</b> DSI · <b>Indicateur :</b> Nombre de comptes partagés (cible : 0)</p>
+ 
+</section>
+<h2>4. Suivi des recommandations</h2>
+<p>Chaque recommandation est assortie d'un responsable et d'un indicateur de risque (KRI).
+Les mêmes requêtes peuvent être rejouées à chaque trimestre pour mesurer la mise en œuvre
+(audit continu).</p>
+</body></html>

@@ -1,0 +1,12 @@
+﻿Test;Contrôle testé;Population;Exceptions;Taux;Impact;Probabilité;Score;Criticité;Propriétaire
+T01;Comptes informatiques d'employés sortis restés actifs;18;5;27,8 %;4;4;16;Critique;DRH / DSI
+T02;Comptes à privilèges sans authentification forte (MFA);15;3;20,0 %;4;4;16;Critique;RSSI
+T03;Comptes dormants (plus de 90 jours sans connexion) toujours actifs;194;12;6,2 %;3;3;9;Élevé;DSI
+T04;Cumul de rôles incompatibles (séparation des tâches);97;4;4,1 %;4;2;8;Élevé;Directions métiers / DSI
+T05;Changements mis en production sans approbation indépendante;84;8;9,5 %;3;3;9;Élevé;DSI (CAB)
+T06;Changements standards mis en production sans test préalable;77;6;7,8 %;3;3;9;Élevé;DSI
+T07;Incidents résolus au-delà du délai contractuel (SLA);160;16;10,0 %;3;3;9;Élevé;DSI (support)
+T08;Sauvegardes en échec et tests de restauration mensuels manquants;546;13;2,4 %;4;2;8;Élevé;DSI (production)
+T09;Virements validés par la personne qui les a saisis (absence de double contrôle);2400;7;0,3 %;4;2;8;Élevé;Direction des opérations
+T10;Virements importants (≥ 50 M FCFA) exécutés hors heures ouvrées;8;6;75,0 %;3;4;12;Critique;Direction des opérations / Conformité
+T11;Comptes génériques ou partagés entre plusieurs employés;102;0;0,0 %;3;1;3;Faible;DSI

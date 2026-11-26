@@ -1,0 +1,14 @@
+﻿systeme;periode;anomalie
+COMPTABILITE;2026-05-18;Sauvegarde en échec
+COMPTABILITE;2026-06-11;Sauvegarde en échec
+COMPTABILITE;2026-09-19;Sauvegarde en échec
+COMPTABILITE;2026-10-09;Sauvegarde en échec
+CORE_BANKING;2026-06-11;Sauvegarde en échec
+CORE_BANKING;2026-07-11;Sauvegarde en échec
+CORE_BANKING;2026-07-23;Sauvegarde en échec
+CORE_BANKING;2026-07-26;Sauvegarde en échec
+CORE_BANKING;2026-08;Aucun test de restauration dans le mois
+CORE_BANKING;2026-09-16;Sauvegarde en échec
+CORE_BANKING;2026-10;Aucun test de restauration dans le mois
+MESSAGERIE;2026-09-17;Sauvegarde en échec
+MESSAGERIE;2026-10-16;Sauvegarde en échec

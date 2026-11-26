@@ -1,0 +1,6 @@
+﻿matricule;nom;direction;date_sortie;login;application;role;derniere_connexion;alerte
+BFL0085;Nadège Traoré;Agences;2026-10-03;ntraore085;MESSAGERIE;UTILISATEUR;2026-10-15;CONNEXION APRÈS DÉPART
+BFL0101;Koffi Bamba;RH;2026-06-01;kbamba101;MESSAGERIE;UTILISATEUR;2026-06-01;
+BFL0092;Carine Coulibaly;Conformité;2026-06-02;ccoulibaly092;CORE_BANKING;CONSULTATION_CLIENT;2026-06-02;
+BFL0092;Carine Coulibaly;Conformité;2026-06-02;ccoulibaly092;MESSAGERIE;UTILISATEUR;2026-06-02;
+BFL0094;Didier Traoré;Conformité;2026-07-12;dtraore094;MESSAGERIE;UTILISATEUR;2026-07-12;
